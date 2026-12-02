@@ -22,7 +22,7 @@ EXAMPLE_INPUT = [
     '76',
 ]
 
-with open("input.txt", "r") as file:
+with open("input1.txt", "r") as file:
     puzzle_input = [line.strip() for line in file.readlines()]
     pass
 

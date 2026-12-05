@@ -77,3 +77,41 @@ for line in puzzle_input:
     total += minimum_instructions(line)
 
 print(total)
+
+def matches_pattern_clever(s, pattern):
+    taken = {}
+    for i in range(len(pattern), len(s)):
+        # print(f"Checking index {i}: s[i]={s[i]}, pattern[i % len(pattern)]={pattern[i % len(pattern)]}")
+        # print(f"Current taken mapping: {taken}")
+        if s[i] == '?':
+            continue
+        elif pattern[i % len(pattern)] == '?':
+            if i % len(pattern) not in taken:
+                taken[i % len(pattern)] = s[i]
+            elif taken[i % len(pattern)] != s[i]:
+                return False 
+        elif s[i] != pattern[i % len(pattern)]:
+            return False
+    return True
+
+def minimum_instructions_clever(s: str) -> int:
+    for length in range(1, len(s) + 1):
+        pattern = s[:length]
+        # print(f"Checking pattern: {pattern} for string: {s}")
+        if matches_pattern_clever(s, pattern):
+            # print(f"Pattern {pattern} matches string {s}")
+            return length
+
+# for test_input in test_inputs:
+#     print(f"Test input: {test_input}")
+#     print(f"Minimum instructions needed (clever): {minimum_instructions_clever(test_input)}")
+#     print()
+
+total = 0
+for line in puzzle_input:
+    # print("Minimum instructions needed for line:", line)
+    # print("Result:", minimum_instructions_clever(line))
+    total += minimum_instructions_clever(line)
+print(total)
+
+print(minimum_instructions_clever(''.join(puzzle_input)))
